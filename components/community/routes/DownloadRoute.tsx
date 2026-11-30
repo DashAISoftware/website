@@ -21,7 +21,8 @@ const DESKTOP: { id: Desktop; icon: string; ext: string }[] = [
 async function trackClick(buttonId: string) {
   if (!TRACKER_URL) return
   try {
-    await fetch(`${TRACKER_URL}/click/${buttonId}`, { method: 'POST' })
+    // keepalive: the request survives the page navigating to the download
+    await fetch(`${TRACKER_URL}/click/${buttonId}`, { method: 'POST', keepalive: true })
   } catch {
     // non-blocking
   }
