@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next'
 import '@/app/i18n'
 import { AppLink } from '@/components/community/AppLink'
 import { formatBytes, getReleases, installers, type Platform, type Release } from '@/lib/github'
+import { trackerUrl } from '@/lib/tracker'
 
 const REPO = 'https://github.com/DashAISoftware/DashAI'
 const SOURCEFORGE_URL = 'https://sourceforge.net/projects/dashai/files/latest/download'
-const TRACKER_URL = process.env.NEXT_PUBLIC_TRACKER_URL
 const PREVIOUS_SHOWN = 5
 
 type Desktop = 'windows' | 'mac_arm' | 'linux'
@@ -19,10 +19,11 @@ const DESKTOP: { id: Desktop; icon: string; ext: string }[] = [
 ]
 
 async function trackClick(buttonId: string) {
-  if (!TRACKER_URL) return
+  const tracker = trackerUrl()
+  if (!tracker) return
   try {
     // keepalive: the request survives the page navigating to the download
-    await fetch(`${TRACKER_URL}/click/${buttonId}`, { method: 'POST', keepalive: true })
+    await fetch(`${tracker}/click/${buttonId}`, { method: 'POST', keepalive: true })
   } catch {
     // non-blocking
   }

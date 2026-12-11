@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { getCachedStats, setCachedStats, STATS_PLACEHOLDER, STATS_URL } from './stats'
+import { getCachedStats, setCachedStats, STATS_PLACEHOLDER } from './stats'
 import type { Stats } from './stats'
+import { trackerUrl } from './tracker'
 
 /**
  * Stale-while-revalidate: shows the last cached value instantly (if any)
@@ -21,13 +22,14 @@ export function useStats() {
       setIsLoading(false)
     }
 
-    if (!STATS_URL) {
+    const tracker = trackerUrl()
+    if (!tracker) {
       setStats(prev => prev ?? STATS_PLACEHOLDER)
       setIsLoading(false)
       return
     }
 
-    fetch(STATS_URL)
+    fetch(`${tracker}/stats`)
       .then(r => (r.ok ? r.json() : null))
       .then((data: Stats | null) => {
         if (data) {

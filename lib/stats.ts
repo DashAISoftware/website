@@ -6,7 +6,6 @@ export interface Stats {
   pypi:        { downloads: number }
 }
 
-export const STATS_URL = process.env.NEXT_PUBLIC_TRACKER_URL ? `${process.env.NEXT_PUBLIC_TRACKER_URL}/stats` : ''
 export const STATS_PLACEHOLDER: Stats = {
   github:      { downloads: 173,  stars: 75  },
   website:     { downloads: 108             },
