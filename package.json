@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node scripts/fetch-institutions.mjs && next build",
     "dev": "node scripts/fetch-institutions.mjs && next dev",
+    "dev:local": "node scripts/fetch-institutions.mjs && next dev --hostname 127.0.0.1 --port 8080",
     "lint": "eslint .",
     "start": "next start",
     "fetch-institutions": "node scripts/fetch-institutions.mjs",
