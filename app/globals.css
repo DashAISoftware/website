@@ -416,7 +416,8 @@ a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
 .pg-top--wide .dl-card2{flex:1.2 1 460px;max-width:600px}
 .pg-top-copy h1{font-size:clamp(32px,4.4vw,44px);font-weight:700;line-height:1.15;letter-spacing:-.02em;color:var(--brand)}
 .pg-top-copy p{margin-top:16px;max-width:560px;font-size:19px;font-weight:500;line-height:1.5;color:var(--app-muted)}
-.dl-card2{width:100%;max-width:640px;min-width:0;padding:32px;border:1px solid rgba(44,122,255,.25);border-radius:8px;background:linear-gradient(180deg,var(--tint-2),var(--card) 70%)}
+/* A sheet of the dashAI app: plain card background, grey border, 14 px radius */
+.dl-card2{width:100%;max-width:640px;min-width:0;padding:32px;border:1px solid var(--app-line-2);border-radius:var(--r-sheet);background:var(--card)}
 .dl-card2 h2{font-size:26px;font-weight:600;line-height:1.2;letter-spacing:-.015em;color:var(--ink)}
 .dl-card2 > p{margin-top:10px;font-size:15px;line-height:1.6;color:var(--app-muted)}
 .dl-card2 .hm-more{margin-top:22px}
@@ -432,6 +433,14 @@ a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
 .dl-os--primary .dl-os-chip{background:var(--primary-chip);color:var(--primary-fg)}
 .dl-os-meta{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:400;color:var(--ink-3);white-space:nowrap}
 .dl-os--primary .dl-os-meta{color:var(--primary-fg-soft)}
+/* Dark mode: the black row of light mode would match the page, so the main row
+   takes the app's selection colour (light blue) and its chip the TagChip look */
+:root[data-theme="dark"] .dl-os:hover{border-color:var(--brand-light)}
+:root[data-theme="dark"] .dl-os--primary{background:rgba(167,199,255,.08);border-color:var(--brand-light);color:var(--brand-light)}
+:root[data-theme="dark"] .dl-os--primary:hover{background:rgba(167,199,255,.14);border-color:var(--brand-light)}
+:root[data-theme="dark"] .dl-os--primary .dl-os-meta{color:rgba(167,199,255,.75)}
+:root[data-theme="dark"] .dl-os--primary .dl-os-chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px 0 7px;border:1px solid rgba(167,199,255,.5);border-radius:6px;background:rgba(167,199,255,.08);color:var(--brand-light);font-family:var(--mono);font-size:12px;line-height:1}
+:root[data-theme="dark"] .dl-os--primary .dl-os-chip::before{content:"";flex:none;width:7px;height:2px;border-radius:1px;background:currentColor;transform:skewY(-6deg)}
 
 .dl-table-wrap{margin-top:20px;overflow-x:auto}
 .dl-req,.dl-old{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;line-height:1.55;text-align:left}
