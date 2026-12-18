@@ -717,6 +717,7 @@ a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
 .lab-steps p{margin-top:6px;font-size:14px;line-height:1.55;color:var(--app-muted)}
 .lab-steps .lab-step-n + p{margin-top:12px;color:var(--ink)}
 .lab-app-icon{display:inline-block;vertical-align:-4px;color:var(--brand)}
+:root[data-theme="dark"] .lab-app-icon{color:var(--brand-light)}
 .lab-steps code{font-family:var(--mono);font-size:13px}
 .lab-cat-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
 .pg-filters{display:flex;flex-wrap:wrap;gap:0 14px}
