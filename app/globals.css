@@ -753,6 +753,8 @@ a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
 .lab-crumb{margin-bottom:14px;font-family:var(--mono);font-size:14px;font-weight:500;color:var(--app-muted)}
 .lab-crumb a{text-decoration:underline;text-decoration-color:var(--brand);text-underline-offset:3px}
 .lab-crumb a:hover{color:var(--brand)}
+:root[data-theme="dark"] .lab-crumb a{text-decoration-color:var(--brand-light)}
+:root[data-theme="dark"] .lab-crumb a:hover{color:var(--brand-light)}
 .pg-top-copy .lab-meta{margin-top:16px;font-size:14px;font-weight:400;color:var(--app-muted)}
 .lab-table{width:100%;margin-top:20px;border-collapse:collapse;font-size:14px}
 .lab-table th,.lab-table td{padding:10px 12px;border-bottom:1px solid var(--app-line);text-align:right}
