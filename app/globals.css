@@ -56,6 +56,8 @@
   /* Academic redesign: tokens from the dashAI app (MUI-based) */
   --app-line:      rgba(0,28,52,.10);
   --app-line-2:    rgba(0,28,52,.16);
+  /* ui.borderDark of the app: border of the secondary button */
+  --app-line-3:    rgba(0,28,52,.22);
   --app-muted:     rgba(25,24,23,.60);
   --app-hover:     rgba(44,122,255,.06);
   --app-active-bg: rgba(44,122,255,.04);
@@ -112,6 +114,7 @@
   --ink-bg:       #121110;
   --app-line:      rgba(254,254,255,.10);
   --app-line-2:    rgba(254,254,255,.16);
+  --app-line-3:    rgba(254,254,255,.22);
   --app-muted:     rgba(254,254,255,.70);
   --app-hover:     rgba(44,122,255,.10);
   --app-active-bg: rgba(44,122,255,.08);
@@ -260,8 +263,13 @@ h4{font-size:18px;line-height:1.3}
 .hm-hero-footnote{max-width:440px;font-size:12px;line-height:1.5;color:var(--ink-4)}
 
 .hm-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 24px;border:1px solid var(--brand);border-radius:var(--app-radius);font-size:15px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;transition:background .15s,color .15s,border-color .15s}
-.hm-btn--solid{background:var(--brand);color:#FEFEFF}
-.hm-btn--solid:hover{background:#1F66E5;border-color:#1F66E5}
+/* Primary button of the dashAI app (dashButton in front/src/styles): slanted
+   right edge, radius.control 8 px, weight 600, grows to the right on hover.
+   Scaled from the app's 34 px to the 44 px of the hero, slant included. */
+.hm-btn--dash{gap:8px;padding:0 32px 0 18px;border:0;border-radius:8px;background:var(--brand);color:#FEFEFF;font-size:15px;font-weight:600;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:background-color 180ms cubic-bezier(.2,0,0,1),padding 180ms cubic-bezier(.2,0,0,1)}
+.hm-btn--dash:hover{background:#1A5FA3;padding-right:37px}
+/* clip-path cuts an outline, so focus is drawn inside, as in the app */
+.hm-btn--dash:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--brand-light)}
 .hm-btn:focus-visible,.hm-doc:focus-visible,.hm-cite-copy:focus-visible,.tour-dots button:focus-visible,.hm-hero-stats a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
 .tour{margin:0}
@@ -776,11 +784,13 @@ a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
 .ct-list--stack li{display:block;padding:20px 0}
 .ct-item-t{font-weight:600;color:var(--ink)}
 .ct-item-p{margin-top:4px;font-size:15px;line-height:1.6;color:var(--app-muted)}
-.pg-guide{display:flex;width:fit-content;margin-top:16px;padding:10px 16px;border:1px solid rgba(44,122,255,.35);border-radius:var(--app-radius);font-size:15px;transition:background-color .15s,border-color .15s}
+/* Secondary button of the dashAI app (dashButton, tone secondary): card
+   background, main text colour, grey border that turns primary on hover */
+.pg-guide{display:flex;gap:8px;width:fit-content;min-height:40px;margin-top:16px;padding:10px 16px;border:1px solid var(--app-line-3);border-radius:8px;background:var(--card);font-size:14px;font-weight:500;line-height:1.3;color:var(--ink);transition:border-color 180ms cubic-bezier(.2,0,0,1)}
 .pg-guides{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .pg-guides .pg-guide{margin-top:0}
 .hm-docs + .pg-guide{margin-top:24px}
-.pg-guide:hover{border-color:var(--brand);background:var(--tint);text-decoration:none}
+.pg-guide:hover{border-color:var(--brand);text-decoration:none}
 .pg-guide:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .pg-main code{padding:1px 5px;border-radius:3px;background:var(--tint);font-family:var(--mono);font-size:.88em;color:var(--ink)}
 .ct-links{display:flex;flex-wrap:wrap;gap:4px 24px}

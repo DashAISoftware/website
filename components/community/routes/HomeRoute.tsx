@@ -78,7 +78,12 @@ export function HomeRoute() {
             </h1>
             <p className="hm-hero-lead">{t('hero.lead')}</p>
             <div className="hm-hero-actions">
-              <AppLink className="hm-btn hm-btn--solid" href="/download">{t('hero.cta.dl')}</AppLink>
+              <AppLink className="hm-btn hm-btn--dash" href="/download">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+                </svg>
+                {t('hero.cta.dl')}
+              </AppLink>
               <div className="hm-hero-stats">
                 <AppLink href="/download">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

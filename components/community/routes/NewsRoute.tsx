@@ -84,7 +84,7 @@ export function NewsRoute() {
               </p>
               <h3>{t(`news.item.${FEATURED.id}.headline`)}</h3>
               <p>{t('news.feat.card.p')}</p>
-              <a className="hm-btn hm-btn--solid" href={FEATURED.url} target="_blank" rel="noopener noreferrer">
+              <a className="hm-btn hm-btn--dash" href={FEATURED.url} target="_blank" rel="noopener noreferrer">
                 {t('news.feat.card.cta')}
                 <Arrow />
               </a>
