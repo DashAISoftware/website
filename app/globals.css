@@ -763,10 +763,6 @@ a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
 
 /* ── Contribute ── */
 .ct-via{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;font-weight:500;color:var(--app-muted)}
-.ct-dot{flex:none;display:inline-block;width:8px;height:8px;border-radius:50%;transform:translateY(-1px)}
-.ct-dot--learn{background:var(--sec-learn)}
-.ct-dot--discover{background:var(--sec-discover)}
-.ct-dot--build{background:var(--sec-build)}
 .ct-h3{margin-top:40px;font-size:17px;font-weight:600;line-height:1.35;color:var(--ink)}
 .ct-steps{list-style:none;margin-top:28px;counter-reset:ct-step;position:relative}
 .ct-steps li{counter-increment:ct-step;position:relative;display:flex;flex-direction:column;gap:2px;padding:0 0 22px 44px}
