@@ -748,6 +748,7 @@ a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
 .lab-learn{margin-top:12px;padding-left:20px;max-width:680px}
 .lab-learn li{padding:4px 0}
 .lab-learn li::marker{color:var(--brand)}
+:root[data-theme="dark"] .lab-learn li::marker{color:var(--brand-light)}
 .lab-open{margin-top:24px}
 .lab-crumb{margin-bottom:14px;font-family:var(--mono);font-size:14px;font-weight:500;color:var(--app-muted)}
 .lab-crumb a{text-decoration:underline;text-decoration-color:var(--brand);text-underline-offset:3px}
