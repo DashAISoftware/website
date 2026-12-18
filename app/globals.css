@@ -38,6 +38,8 @@
   --r-sm: 6px;
   --r:    10px;
   --r-lg: 16px;
+  /* radius.sheet of the dashAI design system: cards and sheets */
+  --r-sheet: 14px;
   --r-xl: 24px;
   --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -315,24 +317,46 @@ h4{font-size:18px;line-height:1.3}
 .hm-demo-poster:focus-visible{outline:2px solid var(--brand);outline-offset:-4px}
 
 .hm-docs{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.hm-doc{--c:var(--sec-discover);--c-bg:var(--sec-discover-bg);--c-line:var(--sec-discover-line);--c-glow:var(--sec-discover-glow);display:flex;flex-direction:column;padding:22px 24px;background:var(--card);border:1px solid var(--app-line);border-radius:var(--app-radius);position:relative;overflow:hidden;transition:border-color .2s,background .2s,transform .15s}
+/* Same design as the Home cards of the dashAI app and the documentation home
+   (docs/src/css/home.css in the dashAI repository) */
+.hm-doc{--c:var(--sec-discover);--c-bg:var(--sec-discover-bg);--c-line:var(--sec-discover-line);--c-glow:var(--sec-discover-glow);display:flex;flex-direction:column;padding:22px 22px 20px;background:var(--card);border:1px solid var(--app-line-2);border-radius:var(--r-sheet);transition:border-color .18s,transform .18s}
 .hm-doc--learn{--c:var(--sec-learn);--c-bg:var(--sec-learn-bg);--c-line:var(--sec-learn-line);--c-glow:var(--sec-learn-glow)}
 .hm-doc--deep{--c:var(--sec-deep);--c-bg:var(--sec-deep-bg);--c-line:var(--sec-deep-line);--c-glow:var(--sec-deep-glow)}
 .hm-doc--build{--c:var(--sec-build);--c-bg:var(--sec-build-bg);--c-line:var(--sec-build-line);--c-glow:var(--sec-build-glow)}
-/* Hover like the module cards of the dashAI app (HomeButton.jsx) */
-.hm-doc::before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:0;transition:opacity .25s}
-a.hm-doc:hover{transform:translateY(-1px);border-color:var(--c-line);background:var(--c-glow)}
-a.hm-doc:hover::before{opacity:1}
-.hm-doc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
-.hm-doc-icon{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:6px;background:var(--c-bg);color:var(--c)}
-.hm-tag{display:inline-block;padding:3px 8px;border:1px solid var(--c-line);border-radius:2px;background:var(--c-bg);color:var(--c);font-family:var(--mono);font-size:10px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase}
-.hm-tag--sm{padding:2px 7px}
-.hm-doc-title{display:block;margin-bottom:5px;font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--ink)}
-.hm-doc-desc{display:block;flex-grow:1;font-size:15px;font-weight:300;line-height:1.65;color:var(--app-muted)}
-.hm-doc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--app-line-soft)}
-.hm-doc-foot svg{flex:none;color:var(--app-faint);transition:color .15s,transform .15s}
-a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
-.hm-doc-tags{display:flex;flex-wrap:wrap;gap:5px}
+a.hm-doc:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 50%,transparent)}
+.hm-doc-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.hm-doc-icon{display:flex;flex:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;background:var(--c-bg);box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c)}
+.hm-doc-icon svg{width:21px;height:21px}
+.hm-doc-title{min-width:0;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.4;color:var(--ink)}
+/* Logo lines at 48, 28 and 16 px, as HomeCardLines in the app */
+.hm-doc-lines{display:flex;flex:none;align-items:center;gap:5px;margin-left:auto;color:var(--c)}
+.hm-doc-lines svg{width:48px}
+.hm-doc-lines svg:nth-child(2){width:28px;opacity:.55}
+.hm-doc-lines svg:nth-child(3){width:16px;opacity:.3}
+.hm-doc-meta.lab-code{margin:-6px 0 10px}
+/* Status line, as SpecStatus in the app: the mark, then subtitle2 text */
+.hm-doc-status{display:inline-flex;flex:none;align-items:center;gap:6px;margin-left:auto;white-space:nowrap;font-size:13px;line-height:1.6;color:var(--app-muted)}
+/* Status mark of the app: 9 px wide lines centred in a 14 x 7 px slot */
+.status-mark{position:relative;display:inline-block;flex:none;width:14px;height:7px;color:var(--ink)}
+.status-mark svg{position:absolute;top:50%;left:50%;display:block;width:9px;height:19.02px;transform:translate(-50%,-50%)}
+/* TagChip of the dashAI app (components/shared/TagChip.tsx) with a tone: a
+   slanted dash, mono text, border at 50% and fill at 8% of the colour */
+.hm-tag{display:inline-flex;align-items:center;gap:5px;max-width:100%;height:22px;padding:0 9px 0 7px;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:6px;background:color-mix(in srgb,var(--c) 8%,transparent);color:var(--c);font-family:var(--mono);font-size:12px;font-weight:500;line-height:1;white-space:nowrap}
+.hm-tag::before{content:"";flex:none;width:7px;height:2px;border-radius:1px;background:currentColor;transform:skewY(-6deg)}
+.hm-doc-desc{display:block;flex-grow:1;font-size:15px;line-height:1.6;color:var(--ink)}
+.hm-doc-foot{display:flex;align-items:flex-end;gap:12px;margin-top:4px}
+.hm-doc-tags{display:flex;flex:1;flex-direction:column;min-width:0}
+/* Bullet mark: a logo line in the card colour, as BulletMark in the app */
+.hm-doc-bullet{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px;line-height:1.6;color:var(--app-muted)}
+.hm-doc-bullet svg{flex:none;width:10px;color:var(--c)}
+.hm-doc-arrow{flex:none;margin-left:auto;color:var(--c);transition:transform .18s}
+a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
+/* The title row gets narrow, so the lines shrink */
+@media(max-width:400px){
+  .hm-doc-lines svg{width:26px}
+  .hm-doc-lines svg:nth-child(2){width:15px}
+  .hm-doc-lines svg:nth-child(3){width:9px}
+}
 
 .hm-feats{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;font-size:15px}
 .hm-feat{padding:16px 18px;background:var(--card);border:1px solid var(--app-line);border-radius:var(--app-radius)}
@@ -348,7 +372,7 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 .hm-more:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
 @media(prefers-reduced-motion:reduce){
-  .tour-card,.tour-dots span,.hm-doc,.hm-doc-foot svg,.hm-btn,.hm-demo-play,.hm-demo-poster img{transition:none}
+  .tour-card,.tour-dots span,.hm-doc,.hm-doc-arrow,.hm-btn,.hm-demo-play,.hm-demo-poster img{transition:none}
 }
 
 /* ---------- Downloads (academic redesign) ---------- */
