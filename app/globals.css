@@ -760,6 +760,7 @@ a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
 .lab-table tbody th{font-weight:400;color:var(--ink)}
 .lab-table td{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
 .lab-table tr.is-best th,.lab-table tr.is-best td{background:var(--tint);font-weight:600;color:var(--brand)}
+:root[data-theme="dark"] .lab-table tr.is-best th,:root[data-theme="dark"] .lab-table tr.is-best td{color:var(--brand-light)}
 .lab-note{margin-top:14px;font-size:13px;line-height:1.55;color:var(--app-muted)}
 
 /* ── Media ── */
