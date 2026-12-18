@@ -378,14 +378,15 @@ a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
 .hm-more{display:inline-flex;align-items:center;gap:6px;margin-top:32px;font-size:14px;font-weight:500;color:var(--brand)}
 .hm-more:hover{text-decoration:underline;text-underline-offset:3px}
 .hm-more:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-/* Text links turn light blue in dark mode; the guide buttons share .hm-more
-   but keep the secondary button colours */
+/* Text links and the feature card titles turn light blue in dark mode; the
+   guide buttons share .hm-more but keep the secondary button colours */
 :root[data-theme="dark"] .hm-more:not(.pg-guide),
 :root[data-theme="dark"] .dl-old a,
 :root[data-theme="dark"] .dl-toggle{color:var(--brand-light)}
 :root[data-theme="dark"] .dl-inline{color:var(--brand-light);text-decoration-color:rgba(167,199,255,.4)}
 :root[data-theme="dark"] .dl-inline:hover{text-decoration-color:var(--brand-light)}
 :root[data-theme="dark"] .hm-area--ml{--area:var(--brand-light)}
+:root[data-theme="dark"] .hm-feat h3{color:var(--brand-light)}
 
 @media(prefers-reduced-motion:reduce){
   .tour-card,.tour-dots span,.hm-doc,.hm-doc-arrow,.hm-btn,.hm-demo-play,.hm-demo-poster img{transition:none}
