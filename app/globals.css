@@ -387,6 +387,8 @@ a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
 :root[data-theme="dark"] .dl-inline:hover{text-decoration-color:var(--brand-light)}
 :root[data-theme="dark"] .hm-area--ml{--area:var(--brand-light)}
 :root[data-theme="dark"] .hm-feat h3{color:var(--brand-light)}
+.student-graph{font-weight:500;color:var(--brand)}
+:root[data-theme="dark"] .student-graph{color:var(--brand-light)}
 
 @media(prefers-reduced-motion:reduce){
   .tour-card,.tour-dots span,.hm-doc,.hm-doc-arrow,.hm-btn,.hm-demo-play,.hm-demo-poster img{transition:none}
