@@ -942,3 +942,19 @@ a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
 
 /* Lab page (#labs/<slug>) */
 
+
+/* Dark mode: small blue text and icons take the light blue of the links.
+   The logos and the page titles keep the brand blue. */
+:root[data-theme="dark"] .snav-trigger[data-open]{color:var(--brand-light);border-bottom-color:var(--brand-light)}
+:root[data-theme="dark"] .snav-item[aria-current="page"] .snav-item-title,
+:root[data-theme="dark"] .snav-item--link svg,
+:root[data-theme="dark"] .snav-lang-trigger:hover .snav-lang-icon,
+:root[data-theme="dark"] .snav-lang-trigger[data-open] .snav-lang-icon,
+:root[data-theme="dark"] .hm-hero-stats svg,
+:root[data-theme="dark"] .fq-item summary:hover,
+:root[data-theme="dark"] .fq-chev,
+:root[data-theme="dark"] .fq-a a:hover,
+:root[data-theme="dark"] .md-quote strong,
+:root[data-theme="dark"] .md-body h3 a:hover{color:var(--brand-light)}
+:root[data-theme="dark"] .hm-cite-copy:hover{color:var(--brand-light);border-color:var(--brand-light)}
+:root[data-theme="dark"] .fq-a a{text-decoration-color:var(--brand-light)}
