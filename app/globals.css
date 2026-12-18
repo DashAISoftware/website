@@ -478,6 +478,8 @@ a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
 .pg-index a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-left:-1px;padding:7px 0 7px 14px;border-left:2px solid transparent;font-size:14px;line-height:1.4;color:var(--app-muted);transition:color .15s,border-color .15s}
 .pg-index a:hover{color:var(--ink)}
 .pg-index a[aria-current]{border-left-color:var(--brand);font-weight:500;color:var(--brand)}
+/* Light blue in dark mode; on phones the index is a grid where only the numbers are blue */
+@media(min-width:861px){:root[data-theme="dark"] .pg-index a[aria-current]{border-left-color:var(--brand-light);color:var(--brand-light)}}
 .pg-index a[aria-disabled]{opacity:.4;pointer-events:none}
 .pg-index a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .pg-index-n{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
@@ -532,6 +534,7 @@ a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
   .pg-index a{height:100%;margin:0;padding:8px 12px;border:1px solid var(--app-line);border-radius:var(--app-radius);background:var(--card)}
   .pg-index a[aria-current]{border-color:var(--app-line);font-weight:400;color:var(--app-muted)}
   .pg-index-n{color:var(--brand)}
+  :root[data-theme="dark"] .pg-index-n{color:var(--brand-light)}
   .fq-tools{padding-top:16px}
 }
 @media(max-width:600px){
