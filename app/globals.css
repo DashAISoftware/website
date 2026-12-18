@@ -724,6 +724,9 @@ a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
 .pg-filters button:hover{color:var(--ink)}
 .pg-filters button[aria-pressed="true"]{border-bottom-color:var(--brand);font-weight:600;color:var(--brand)}
 .pg-filters button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* Light blue in dark mode, like the text links */
+:root[data-theme="dark"] .pg-filters button[aria-pressed="true"]{border-bottom-color:var(--brand-light);color:var(--brand-light)}
+:root[data-theme="dark"] .lab-step-n{background:rgba(167,199,255,.12);color:var(--brand-light)}
 .lab-code{display:block;margin-bottom:4px;font-size:13px;color:var(--app-muted)}
 .lab-docs{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
 @media(max-width:640px){.lab-docs{grid-template-columns:1fr}}
