@@ -12,12 +12,11 @@ const EMAIL = 'mailto:contacto@dash-ai.com'
 
 type Link = { key: string; href: string }
 
-// Page sections, in reading order. The first three are the ways to contribute
-// and carry the colour of the matching docs part.
-const SECTIONS: { id: string; dot?: string }[] = [
-  { id: 'extension', dot: 'learn' },
-  { id: 'core', dot: 'discover' },
-  { id: 'nocode', dot: 'build' },
+// Page sections, in reading order. The first three are the ways to contribute.
+const SECTIONS: { id: string }[] = [
+  { id: 'extension' },
+  { id: 'core' },
+  { id: 'nocode' },
   { id: 'setup' },
 ]
 
@@ -79,11 +78,8 @@ export function ContributeRoute() {
     </ol>
   )
 
-  const Via = ({ id, dot }: { id: string; dot: string }) => (
-    <p className="ct-via">
-      <span className={`ct-dot ct-dot--${dot}`} aria-hidden="true" />
-      {t(`ct.${id}.via`)}
-    </p>
+  const Via = ({ id }: { id: string }) => (
+    <p className="ct-via">{t(`ct.${id}.via`)}</p>
   )
 
   const ItemLinks = ({ links }: { links: Link[] }) => (
@@ -123,7 +119,6 @@ export function ContributeRoute() {
                     onClick={(e) => jumpTo(e, s.id)}
                   >
                     <span className="pg-index-label">
-                      {s.dot && <span className={`ct-dot ct-dot--${s.dot}`} aria-hidden="true" />}
                       {t(`ct.${s.id}.h`)}
                     </span>
                   </a>
@@ -135,7 +130,7 @@ export function ContributeRoute() {
           <div className="pg-main">
             <section id="contrib-extension" className="hm-sec hm-sec--first" aria-labelledby="ct-extension-h">
               <h2 id="ct-extension-h" className="hm-h2">{t('ct.extension.h')}</h2>
-              <Via id="extension" dot="learn" />
+              <Via id="extension" />
               <p className="hm-p">{t('ct.extension.p')}</p>
               <Steps id="extension" count={EXT_STEPS} />
 
@@ -148,7 +143,7 @@ export function ContributeRoute() {
 
             <section id="contrib-core" className="hm-sec" aria-labelledby="ct-core-h">
               <h2 id="ct-core-h" className="hm-h2">{t('ct.core.h')}</h2>
-              <Via id="core" dot="discover" />
+              <Via id="core" />
               <p className="hm-p">{t('ct.core.p')}</p>
               <Steps id="core" count={CORE_STEPS} />
 
@@ -166,7 +161,7 @@ export function ContributeRoute() {
 
             <section id="contrib-nocode" className="hm-sec" aria-labelledby="ct-nocode-h">
               <h2 id="ct-nocode-h" className="hm-h2">{t('ct.nocode.h')}</h2>
-              <Via id="nocode" dot="build" />
+              <Via id="nocode" />
               <p className="hm-p">{t('ct.nocode.p')}</p>
               <ul className="ct-list ct-list--stack">
                 {NOCODE.map((c) => (

@@ -17,21 +17,21 @@ const REPO = 'https://github.com/DashAISoftware/DashAI'
 
 type Section = 'discover' | 'learn' | 'deep' | 'build'
 
-const DOC_CARDS: { id: string; href: string; section: Section; level: 'start' | 'advanced'; icon: React.ReactNode }[] = [
+const DOC_CARDS: { id: string; href: string; section: Section; icon: React.ReactNode }[] = [
   {
-    id: 'intro', href: `${DOCS}/discover/overview`, section: 'discover', level: 'start',
+    id: 'intro', href: `${DOCS}/discover/overview`, section: 'discover',
     icon: <><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z" /><path d="M4 19a2 2 0 0 1 2-2h12" /></>,
   },
   {
-    id: 'guides', href: `${DOCS}/learn/tutorials/upload-dataset`, section: 'learn', level: 'start',
+    id: 'guides', href: `${DOCS}/learn/tutorials/upload-dataset`, section: 'learn',
     icon: <><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c3 2 9 2 12 0v-5" /></>,
   },
   {
-    id: 'arch', href: `${DOCS}/deep-dive/architecture`, section: 'deep', level: 'advanced',
+    id: 'arch', href: `${DOCS}/deep-dive/architecture`, section: 'deep',
     icon: <><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 13l9 5 9-5" /></>,
   },
   {
-    id: 'dev', href: `${DOCS}/build/dev-setup`, section: 'build', level: 'advanced',
+    id: 'dev', href: `${DOCS}/build/dev-setup`, section: 'build',
     icon: <><path d="M8 7l-5 5 5 5" /><path d="M16 7l5 5-5 5" /></>,
   },
 ]
@@ -78,7 +78,12 @@ export function HomeRoute() {
             </h1>
             <p className="hm-hero-lead">{t('hero.lead')}</p>
             <div className="hm-hero-actions">
-              <AppLink className="hm-btn hm-btn--solid" href="/download">{t('hero.cta.dl')}</AppLink>
+              <AppLink className="hm-btn hm-btn--dash" href="/download">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+                </svg>
+                {t('hero.cta.dl')}
+              </AppLink>
               <div className="hm-hero-stats">
                 <AppLink href="/download">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -155,7 +160,6 @@ export function HomeRoute() {
                     {c.icon}
                   </svg>
                 }
-                tag={t(`docs.level.${c.level}`)}
                 title={t(`docs.${c.id}.h`)}
                 desc={t(`docs.${c.id}.p`)}
               />

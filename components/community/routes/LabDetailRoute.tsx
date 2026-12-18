@@ -57,7 +57,7 @@ export function LabDetailRoute({ slug }: { slug: string }) {
               <p className="lab-meta">{t('labs.minutes', { from: lab.minutes[0], to: lab.minutes[1] })}</p>
             )}
             {labFile && (
-              <a className="hm-btn hm-btn--solid lab-open" href={labFile} target="_blank" rel="noopener noreferrer">
+              <a className="hm-btn hm-btn--dash lab-open" href={labFile} target="_blank" rel="noopener noreferrer">
                 {t('labs.detail.learn.open')}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M7 17L17 7M9 7h8v8" />
