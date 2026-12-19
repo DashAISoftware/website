@@ -1,5 +1,5 @@
-// The product demo on YouTube ("Demo dashai v0.10"), embedded in the home About section.
-export const DEMO_VIDEO_ID = '66t_nVslDIo'
+// The product demo on YouTube, embedded in the home About section.
+export const DEMO_VIDEO_ID = 'mNz1AyL-BKM'
 
 // youtube-nocookie: YouTube sets no cookies until the visitor plays the video.
 // The player is only loaded after the visitor presses play, so autoplay starts it right away.

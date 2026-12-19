@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs'
 import { DEMO_VIDEO_ID, demoEmbedUrl } from '../lib/demo.ts'
 
 test('demo embed uses the privacy-enhanced domain, starts at 0:00 and autoplays on play', () => {
-  assert.equal(DEMO_VIDEO_ID, '66t_nVslDIo')
+  assert.equal(DEMO_VIDEO_ID, 'mNz1AyL-BKM')
   const url = new URL(demoEmbedUrl())
-  assert.equal(url.origin + url.pathname, 'https://www.youtube-nocookie.com/embed/66t_nVslDIo')
+  assert.equal(url.origin + url.pathname, 'https://www.youtube-nocookie.com/embed/mNz1AyL-BKM')
   assert.equal(url.searchParams.get('autoplay'), '1')
   assert.equal(url.searchParams.get('rel'), '0')
   assert.equal(url.searchParams.has('start'), false)
