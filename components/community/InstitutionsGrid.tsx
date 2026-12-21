@@ -11,14 +11,14 @@ const EARLY_IDS = ['imfd']
 // colours kept). The others (ANID, CENIA, IDIA) stay as they are.
 const DARK_LOGOS = ['dcc-logo.png', 'unholster-logo.png', 'imfd-logo.png', 'usm-logo.png', 'fcfm-logo.png']
 // The University of Chile units, shown together in one card, each logo linking
-// to its own site. They are left out of the shared data file's list (dashAI
-// PR #1051 adds IDIA there), so they never show twice.
-const UCHILE = [
+// to its own site. IDIA comes from the shared data file; the others are written
+// here. All of them are left out of the data file's own list, so none shows twice.
+const UCHILE_UNITS = [
   { id: 'fcfm', name: 'FCFM', url: 'https://www.fcfm.uchile.cl/', logo: 'institutions/fcfm-logo.png' },
   { id: 'dcc', name: 'DCC', url: 'https://dcc.uchile.cl/', logo: 'institutions/dcc-logo.png' },
-  { id: 'idia', name: 'IDIA', url: 'https://idia.uchile.cl/', logo: 'institutions/idia-logo.png' },
 ]
-const UCHILE_IDS = ['uchile', 'fcfm', 'idia']
+const UCHILE_FROM_DATA = ['idia']
+const UCHILE_IDS = ['uchile', 'fcfm', ...UCHILE_FROM_DATA]
 
 // The logo, plus its dark-theme copy when there is one; CSS shows one or the other.
 function Logo({ src, onError }: { src: string; onError?: (e: SyntheticEvent<HTMLImageElement>) => void }) {
@@ -51,6 +51,12 @@ export function InstitutionsGrid({ early = true }: { early?: boolean }) {
     const key = `abt.inst.${id}.role`
     return i18n.exists(key, { ns: 'about' }) ? t(key) : fallback
   }
+  const uchile = [
+    ...UCHILE_UNITS,
+    ...getInstitutions()
+      .filter((inst) => UCHILE_FROM_DATA.includes(inst.id))
+      .map(({ id, name, url, logo }) => ({ id, name, url, logo })),
+  ]
   const institutions = [
     ...getInstitutions()
       .filter((inst) => !EARLY_IDS.includes(inst.id) && !UCHILE_IDS.includes(inst.id))
@@ -74,7 +80,7 @@ export function InstitutionsGrid({ early = true }: { early?: boolean }) {
     <div className="abt-insts">
       <div className="abt-inst abt-inst--group">
         <span className="abt-inst-logo">
-          {UCHILE.map((u) => (
+          {uchile.map((u) => (
             <a key={u.id} className={`abt-inst-unit abt-inst-logo--${u.id}`} href={u.url} target="_blank" rel="noopener noreferrer" aria-label={u.name}>
               <Logo src={u.logo} />
             </a>

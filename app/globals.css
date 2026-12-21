@@ -38,6 +38,8 @@
   --r-sm: 6px;
   --r:    10px;
   --r-lg: 16px;
+  /* radius.sheet of the dashAI design system: cards and sheets */
+  --r-sheet: 14px;
   --r-xl: 24px;
   --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -54,6 +56,8 @@
   /* Academic redesign: tokens from the dashAI app (MUI-based) */
   --app-line:      rgba(0,28,52,.10);
   --app-line-2:    rgba(0,28,52,.16);
+  /* ui.borderDark of the app: border of the secondary button */
+  --app-line-3:    rgba(0,28,52,.22);
   --app-muted:     rgba(25,24,23,.60);
   --app-hover:     rgba(44,122,255,.06);
   --app-active-bg: rgba(44,122,255,.04);
@@ -110,6 +114,7 @@
   --ink-bg:       #121110;
   --app-line:      rgba(254,254,255,.10);
   --app-line-2:    rgba(254,254,255,.16);
+  --app-line-3:    rgba(254,254,255,.22);
   --app-muted:     rgba(254,254,255,.70);
   --app-hover:     rgba(44,122,255,.10);
   --app-active-bg: rgba(44,122,255,.08);
@@ -258,8 +263,13 @@ h4{font-size:18px;line-height:1.3}
 .hm-hero-footnote{max-width:440px;font-size:12px;line-height:1.5;color:var(--ink-4)}
 
 .hm-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 24px;border:1px solid var(--brand);border-radius:var(--app-radius);font-size:15px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;transition:background .15s,color .15s,border-color .15s}
-.hm-btn--solid{background:var(--brand);color:#FEFEFF}
-.hm-btn--solid:hover{background:#1F66E5;border-color:#1F66E5}
+/* Primary button of the dashAI app (dashButton in front/src/styles): slanted
+   right edge, radius.control 8 px, weight 600, grows to the right on hover.
+   Scaled from the app's 34 px to the 44 px of the hero, slant included. */
+.hm-btn--dash{gap:8px;padding:0 32px 0 18px;border:0;border-radius:8px;background:var(--brand);color:#FEFEFF;font-size:15px;font-weight:600;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:background-color 180ms cubic-bezier(.2,0,0,1),padding 180ms cubic-bezier(.2,0,0,1)}
+.hm-btn--dash:hover{background:#1A5FA3;padding-right:37px}
+/* clip-path cuts an outline, so focus is drawn inside, as in the app */
+.hm-btn--dash:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--brand-light)}
 .hm-btn:focus-visible,.hm-doc:focus-visible,.hm-cite-copy:focus-visible,.tour-dots button:focus-visible,.hm-hero-stats a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
 .tour{margin:0}
@@ -279,10 +289,18 @@ h4{font-size:18px;line-height:1.3}
 .tour-dots button[aria-current="true"] span{width:22px;background:var(--brand)}
 
 .hm-col{width:100%;max-width:var(--col-max);margin:0 auto;padding:0 var(--col-pad);font-size:16px;line-height:1.65}
-.hm-sec{padding:40px 0 48px;border-top:1px solid var(--app-line)}
-.hm-sec--first{padding-top:56px;border-top:0}
+.hm-sec{position:relative;padding:40px 0 48px}
+/* Divider of the dashAI design system: logo lines 8 px wide and 4 px apart
+   (LogoDivider in the app, .home__divider in the documentation) */
+.hm-sec::before,.cs-cta::before{content:"";position:absolute;top:0;left:0;right:0;height:4.33px;background:var(--app-line-2);-webkit-mask:url("/dashai-line-tile.svg") 0 0/12px 4.33px space no-repeat;mask:url("/dashai-line-tile.svg") 0 0/12px 4.33px space no-repeat}
+.hm-sec--first{padding-top:56px}
+.hm-sec--first::before{content:none}
+/* Logo line before section titles, as ModuleTitle in the app and the page
+   titles of the documentation */
+.hm-h2::before{content:"";display:inline-block;width:.58em;aspect-ratio:112.16/60.77;margin-right:.36em;vertical-align:.2em;background:var(--brand);-webkit-mask:url("/dashai-line-tile.svg") 0 0/150% 100% no-repeat;mask:url("/dashai-line-tile.svg") 0 0/150% 100% no-repeat}
 .hm-sec--last{padding-bottom:56px}
-.hm-h2{font-weight:600;font-size:22px;line-height:1.3;letter-spacing:0;color:var(--brand)}
+/* As ModuleTitle in the app: the title in the main text colour, the line in blue */
+.hm-h2{font-weight:600;font-size:22px;line-height:1.3;letter-spacing:0;color:var(--ink)}
 .hm-p{margin-top:12px}
 .hm-muted{color:var(--app-muted)}
 .hm-areas{margin-top:28px;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -308,24 +326,46 @@ h4{font-size:18px;line-height:1.3}
 .hm-demo-poster:focus-visible{outline:2px solid var(--brand);outline-offset:-4px}
 
 .hm-docs{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.hm-doc{--c:var(--sec-discover);--c-bg:var(--sec-discover-bg);--c-line:var(--sec-discover-line);--c-glow:var(--sec-discover-glow);display:flex;flex-direction:column;padding:22px 24px;background:var(--card);border:1px solid var(--app-line);border-radius:var(--app-radius);position:relative;overflow:hidden;transition:border-color .2s,background .2s,transform .15s}
+/* Same design as the Home cards of the dashAI app and the documentation home
+   (docs/src/css/home.css in the dashAI repository) */
+.hm-doc{--c:var(--sec-discover);--c-bg:var(--sec-discover-bg);--c-line:var(--sec-discover-line);--c-glow:var(--sec-discover-glow);display:flex;flex-direction:column;padding:22px 22px 20px;background:var(--card);border:1px solid var(--app-line-2);border-radius:var(--r-sheet);transition:border-color .18s,transform .18s}
 .hm-doc--learn{--c:var(--sec-learn);--c-bg:var(--sec-learn-bg);--c-line:var(--sec-learn-line);--c-glow:var(--sec-learn-glow)}
 .hm-doc--deep{--c:var(--sec-deep);--c-bg:var(--sec-deep-bg);--c-line:var(--sec-deep-line);--c-glow:var(--sec-deep-glow)}
 .hm-doc--build{--c:var(--sec-build);--c-bg:var(--sec-build-bg);--c-line:var(--sec-build-line);--c-glow:var(--sec-build-glow)}
-/* Hover like the module cards of the dashAI app (HomeButton.jsx) */
-.hm-doc::before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:0;transition:opacity .25s}
-a.hm-doc:hover{transform:translateY(-1px);border-color:var(--c-line);background:var(--c-glow)}
-a.hm-doc:hover::before{opacity:1}
-.hm-doc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
-.hm-doc-icon{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:6px;background:var(--c-bg);color:var(--c)}
-.hm-tag{display:inline-block;padding:3px 8px;border:1px solid var(--c-line);border-radius:2px;background:var(--c-bg);color:var(--c);font-family:var(--mono);font-size:10px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase}
-.hm-tag--sm{padding:2px 7px}
-.hm-doc-title{display:block;margin-bottom:5px;font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--ink)}
-.hm-doc-desc{display:block;flex-grow:1;font-size:15px;font-weight:300;line-height:1.65;color:var(--app-muted)}
-.hm-doc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--app-line-soft)}
-.hm-doc-foot svg{flex:none;color:var(--app-faint);transition:color .15s,transform .15s}
-a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
-.hm-doc-tags{display:flex;flex-wrap:wrap;gap:5px}
+a.hm-doc:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 50%,transparent)}
+.hm-doc-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.hm-doc-icon{display:flex;flex:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;background:var(--c-bg);box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c)}
+.hm-doc-icon svg{width:21px;height:21px}
+.hm-doc-title{min-width:0;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.4;color:var(--ink)}
+/* Logo lines at 48, 28 and 16 px, as HomeCardLines in the app */
+.hm-doc-lines{display:flex;flex:none;align-items:center;gap:5px;margin-left:auto;color:var(--c)}
+.hm-doc-lines svg{width:48px}
+.hm-doc-lines svg:nth-child(2){width:28px;opacity:.55}
+.hm-doc-lines svg:nth-child(3){width:16px;opacity:.3}
+.hm-doc-meta.lab-code{margin:-6px 0 10px}
+/* Status line, as SpecStatus in the app: the mark, then subtitle2 text */
+.hm-doc-status{display:inline-flex;flex:none;align-items:center;gap:6px;margin-left:auto;white-space:nowrap;font-size:13px;line-height:1.6;color:var(--app-muted)}
+/* Status mark of the app: 9 px wide lines centred in a 14 x 7 px slot */
+.status-mark{position:relative;display:inline-block;flex:none;width:14px;height:7px;color:var(--ink)}
+.status-mark svg{position:absolute;top:50%;left:50%;display:block;width:9px;height:19.02px;transform:translate(-50%,-50%)}
+/* TagChip of the dashAI app (components/shared/TagChip.tsx) with a tone: a
+   slanted dash, mono text, border at 50% and fill at 8% of the colour */
+.hm-tag{display:inline-flex;align-items:center;gap:5px;max-width:100%;height:22px;padding:0 9px 0 7px;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:6px;background:color-mix(in srgb,var(--c) 8%,transparent);color:var(--c);font-family:var(--mono);font-size:12px;font-weight:500;line-height:1;white-space:nowrap}
+.hm-tag::before{content:"";flex:none;width:7px;height:2px;border-radius:1px;background:currentColor;transform:skewY(-6deg)}
+.hm-doc-desc{display:block;flex-grow:1;font-size:15px;line-height:1.6;color:var(--ink)}
+.hm-doc-foot{display:flex;align-items:flex-end;gap:12px;margin-top:4px}
+.hm-doc-tags{display:flex;flex:1;flex-direction:column;min-width:0}
+/* Bullet mark: a logo line in the card colour, as BulletMark in the app */
+.hm-doc-bullet{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px;line-height:1.6;color:var(--app-muted)}
+.hm-doc-bullet svg{flex:none;width:10px;color:var(--c)}
+.hm-doc-arrow{flex:none;margin-left:auto;color:var(--c);transition:transform .18s}
+a.hm-doc:hover .hm-doc-arrow{transform:translateX(3px)}
+/* The title row gets narrow, so the lines shrink */
+@media(max-width:400px){
+  .hm-doc-lines svg{width:26px}
+  .hm-doc-lines svg:nth-child(2){width:15px}
+  .hm-doc-lines svg:nth-child(3){width:9px}
+}
 
 .hm-feats{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;font-size:15px}
 .hm-feat{padding:16px 18px;background:var(--card);border:1px solid var(--app-line);border-radius:var(--app-radius)}
@@ -339,9 +379,20 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 .hm-more{display:inline-flex;align-items:center;gap:6px;margin-top:32px;font-size:14px;font-weight:500;color:var(--brand)}
 .hm-more:hover{text-decoration:underline;text-underline-offset:3px}
 .hm-more:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* Text links and the feature card titles turn light blue in dark mode; the
+   guide buttons share .hm-more but keep the secondary button colours */
+:root[data-theme="dark"] .hm-more:not(.pg-guide),
+:root[data-theme="dark"] .dl-old a,
+:root[data-theme="dark"] .dl-toggle{color:var(--brand-light)}
+:root[data-theme="dark"] .dl-inline{color:var(--brand-light);text-decoration-color:rgba(167,199,255,.4)}
+:root[data-theme="dark"] .dl-inline:hover{text-decoration-color:var(--brand-light)}
+:root[data-theme="dark"] .hm-area--ml{--area:var(--brand-light)}
+:root[data-theme="dark"] .hm-feat h3{color:var(--brand-light)}
+.student-graph{font-weight:500;color:var(--brand)}
+:root[data-theme="dark"] .student-graph{color:var(--brand-light)}
 
 @media(prefers-reduced-motion:reduce){
-  .tour-card,.tour-dots span,.hm-doc,.hm-doc-foot svg,.hm-btn,.hm-demo-play,.hm-demo-poster img{transition:none}
+  .tour-card,.tour-dots span,.hm-doc,.hm-doc-arrow,.hm-btn,.hm-demo-play,.hm-demo-poster img{transition:none}
 }
 
 /* ---------- Downloads (academic redesign) ---------- */
@@ -366,7 +417,8 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 .pg-top--wide .dl-card2{flex:1.2 1 460px;max-width:600px}
 .pg-top-copy h1{font-size:clamp(32px,4.4vw,44px);font-weight:700;line-height:1.15;letter-spacing:-.02em;color:var(--brand)}
 .pg-top-copy p{margin-top:16px;max-width:560px;font-size:19px;font-weight:500;line-height:1.5;color:var(--app-muted)}
-.dl-card2{width:100%;max-width:640px;min-width:0;padding:32px;border:1px solid rgba(44,122,255,.25);border-radius:8px;background:linear-gradient(180deg,var(--tint-2),var(--card) 70%)}
+/* A sheet of the dashAI app: plain card background, grey border, 14 px radius */
+.dl-card2{width:100%;max-width:640px;min-width:0;padding:32px;border:1px solid var(--app-line-2);border-radius:var(--r-sheet);background:var(--card)}
 .dl-card2 h2{font-size:26px;font-weight:600;line-height:1.2;letter-spacing:-.015em;color:var(--ink)}
 .dl-card2 > p{margin-top:10px;font-size:15px;line-height:1.6;color:var(--app-muted)}
 .dl-card2 .hm-more{margin-top:22px}
@@ -382,6 +434,14 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 .dl-os--primary .dl-os-chip{background:var(--primary-chip);color:var(--primary-fg)}
 .dl-os-meta{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:400;color:var(--ink-3);white-space:nowrap}
 .dl-os--primary .dl-os-meta{color:var(--primary-fg-soft)}
+/* Dark mode: the black row of light mode would match the page, so the main row
+   takes the app's selection colour (light blue) and its chip the TagChip look */
+:root[data-theme="dark"] .dl-os:hover{border-color:var(--brand-light)}
+:root[data-theme="dark"] .dl-os--primary{background:rgba(167,199,255,.08);border-color:var(--brand-light);color:var(--brand-light)}
+:root[data-theme="dark"] .dl-os--primary:hover{background:rgba(167,199,255,.14);border-color:var(--brand-light)}
+:root[data-theme="dark"] .dl-os--primary .dl-os-meta{color:rgba(167,199,255,.75)}
+:root[data-theme="dark"] .dl-os--primary .dl-os-chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px 0 7px;border:1px solid rgba(167,199,255,.5);border-radius:6px;background:rgba(167,199,255,.08);color:var(--brand-light);font-family:var(--mono);font-size:12px;line-height:1}
+:root[data-theme="dark"] .dl-os--primary .dl-os-chip::before{content:"";flex:none;width:7px;height:2px;border-radius:1px;background:currentColor;transform:skewY(-6deg)}
 
 .dl-table-wrap{margin-top:20px;overflow-x:auto}
 .dl-req,.dl-old{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;line-height:1.55;text-align:left}
@@ -419,6 +479,8 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 .pg-index a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-left:-1px;padding:7px 0 7px 14px;border-left:2px solid transparent;font-size:14px;line-height:1.4;color:var(--app-muted);transition:color .15s,border-color .15s}
 .pg-index a:hover{color:var(--ink)}
 .pg-index a[aria-current]{border-left-color:var(--brand);font-weight:500;color:var(--brand)}
+/* Light blue in dark mode; on phones the index is a grid where only the numbers are blue */
+@media(min-width:861px){:root[data-theme="dark"] .pg-index a[aria-current]{border-left-color:var(--brand-light);color:var(--brand-light)}}
 .pg-index a[aria-disabled]{opacity:.4;pointer-events:none}
 .pg-index a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .pg-index-n{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
@@ -460,6 +522,11 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 .pg-cta-links a:hover{border-color:var(--brand)}
 .pg-cta-links a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .pg-cta-links span:first-child{display:block;font-weight:600;color:var(--brand);overflow-wrap:anywhere}
+/* Light blue in dark mode, like the text links */
+:root[data-theme="dark"] .pg-cta h2,
+:root[data-theme="dark"] .pg-cta-links span:first-child{color:var(--brand-light)}
+:root[data-theme="dark"] .pg-cta-links a:hover{border-color:var(--brand-light)}
+:root[data-theme="dark"] .ct-steps li::before{color:var(--brand-light)}
 .pg-cta-links span:last-child{display:block;font-size:13px;line-height:1.5;color:var(--app-muted)}
 @media(max-width:860px){
   .pg-layout{grid-template-columns:1fr;gap:0}
@@ -468,6 +535,7 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
   .pg-index a{height:100%;margin:0;padding:8px 12px;border:1px solid var(--app-line);border-radius:var(--app-radius);background:var(--card)}
   .pg-index a[aria-current]{border-color:var(--app-line);font-weight:400;color:var(--app-muted)}
   .pg-index-n{color:var(--brand)}
+  :root[data-theme="dark"] .pg-index-n{color:var(--brand-light)}
   .fq-tools{padding-top:16px}
 }
 @media(max-width:600px){
@@ -591,7 +659,7 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 .cs-meta-item{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px;}
 .cs-lbl{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.05em;margin-bottom:6px}
 .cs-val{font-size:14px;color:var(--ink);font-weight:500;line-height:1.4}
-.cs-cta{padding-top:24px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink-2);line-height:1.55}
+.cs-cta{position:relative;padding-top:24px;font-size:14px;color:var(--ink-2);line-height:1.55}
 .cs-cta p{max-width:62ch}
 
 /* ── About ── */
@@ -604,7 +672,7 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 @media(max-width:860px){.abt-insts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.abt-insts{grid-template-columns:1fr}}
 .hm-col .abt-insts{margin-top:24px}
-.abt-inst{display:flex;flex-direction:column;gap:14px;padding:22px;border:1px solid var(--app-line);border-radius:var(--app-radius);background:var(--bg);transition:border-color .15s}
+.abt-inst{display:flex;flex-direction:column;gap:14px;padding:22px;border:1px solid var(--app-line);border-radius:var(--r-sheet);background:var(--bg);transition:border-color .15s}
 .abt-inst:hover{border-color:var(--brand-light)}
 .abt-inst:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .abt-inst-logo{display:flex;align-items:center;height:64px}
@@ -634,7 +702,7 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 .abt-early-h{margin-top:32px;font-size:17px;font-weight:600;color:var(--ink)}
 .abt-early{list-style:none;margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
 .abt-early li{display:flex}
-.abt-early a{flex:1;display:flex;align-items:center;gap:18px;padding:16px;border:1px solid var(--app-line);border-radius:var(--app-radius);transition:border-color .15s}
+.abt-early a{flex:1;display:flex;align-items:center;gap:18px;padding:16px;border:1px solid var(--app-line);border-radius:var(--r-sheet);transition:border-color .15s}
 .abt-early a:hover{border-color:var(--brand-light)}
 .abt-early a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .abt-early img{flex:none;max-height:44px;max-width:120px;width:auto;height:auto}
@@ -653,6 +721,7 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 .lab-steps p{margin-top:6px;font-size:14px;line-height:1.55;color:var(--app-muted)}
 .lab-steps .lab-step-n + p{margin-top:12px;color:var(--ink)}
 .lab-app-icon{display:inline-block;vertical-align:-4px;color:var(--brand)}
+:root[data-theme="dark"] .lab-app-icon{color:var(--brand-light)}
 .lab-steps code{font-family:var(--mono);font-size:13px}
 .lab-cat-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
 .pg-filters{display:flex;flex-wrap:wrap;gap:0 14px}
@@ -660,6 +729,9 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 .pg-filters button:hover{color:var(--ink)}
 .pg-filters button[aria-pressed="true"]{border-bottom-color:var(--brand);font-weight:600;color:var(--brand)}
 .pg-filters button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* Light blue in dark mode, like the text links */
+:root[data-theme="dark"] .pg-filters button[aria-pressed="true"]{border-bottom-color:var(--brand-light);color:var(--brand-light)}
+:root[data-theme="dark"] .lab-step-n{background:rgba(167,199,255,.12);color:var(--brand-light)}
 .lab-code{display:block;margin-bottom:4px;font-size:13px;color:var(--app-muted)}
 .lab-docs{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
 @media(max-width:640px){.lab-docs{grid-template-columns:1fr}}
@@ -680,10 +752,13 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 .lab-learn{margin-top:12px;padding-left:20px;max-width:680px}
 .lab-learn li{padding:4px 0}
 .lab-learn li::marker{color:var(--brand)}
+:root[data-theme="dark"] .lab-learn li::marker{color:var(--brand-light)}
 .lab-open{margin-top:24px}
 .lab-crumb{margin-bottom:14px;font-family:var(--mono);font-size:14px;font-weight:500;color:var(--app-muted)}
 .lab-crumb a{text-decoration:underline;text-decoration-color:var(--brand);text-underline-offset:3px}
 .lab-crumb a:hover{color:var(--brand)}
+:root[data-theme="dark"] .lab-crumb a{text-decoration-color:var(--brand-light)}
+:root[data-theme="dark"] .lab-crumb a:hover{color:var(--brand-light)}
 .pg-top-copy .lab-meta{margin-top:16px;font-size:14px;font-weight:400;color:var(--app-muted)}
 .lab-table{width:100%;margin-top:20px;border-collapse:collapse;font-size:14px}
 .lab-table th,.lab-table td{padding:10px 12px;border-bottom:1px solid var(--app-line);text-align:right}
@@ -692,6 +767,7 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 .lab-table tbody th{font-weight:400;color:var(--ink)}
 .lab-table td{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
 .lab-table tr.is-best th,.lab-table tr.is-best td{background:var(--tint);font-weight:600;color:var(--brand)}
+:root[data-theme="dark"] .lab-table tr.is-best th,:root[data-theme="dark"] .lab-table tr.is-best td{color:var(--brand-light)}
 .lab-note{margin-top:14px;font-size:13px;line-height:1.55;color:var(--app-muted)}
 
 /* ── Media ── */
@@ -732,10 +808,6 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 
 /* ── Contribute ── */
 .ct-via{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;font-weight:500;color:var(--app-muted)}
-.ct-dot{flex:none;display:inline-block;width:8px;height:8px;border-radius:50%;transform:translateY(-1px)}
-.ct-dot--learn{background:var(--sec-learn)}
-.ct-dot--discover{background:var(--sec-discover)}
-.ct-dot--build{background:var(--sec-build)}
 .ct-h3{margin-top:40px;font-size:17px;font-weight:600;line-height:1.35;color:var(--ink)}
 .ct-steps{list-style:none;margin-top:28px;counter-reset:ct-step;position:relative}
 .ct-steps li{counter-increment:ct-step;position:relative;display:flex;flex-direction:column;gap:2px;padding:0 0 22px 44px}
@@ -749,11 +821,13 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 .ct-list--stack li{display:block;padding:20px 0}
 .ct-item-t{font-weight:600;color:var(--ink)}
 .ct-item-p{margin-top:4px;font-size:15px;line-height:1.6;color:var(--app-muted)}
-.pg-guide{display:flex;width:fit-content;margin-top:16px;padding:10px 16px;border:1px solid rgba(44,122,255,.35);border-radius:var(--app-radius);font-size:15px;transition:background-color .15s,border-color .15s}
+/* Secondary button of the dashAI app (dashButton, tone secondary): card
+   background, main text colour, grey border that turns primary on hover */
+.pg-guide{display:flex;gap:8px;width:fit-content;min-height:40px;margin-top:16px;padding:10px 16px;border:1px solid var(--app-line-3);border-radius:8px;background:var(--card);font-size:14px;font-weight:500;line-height:1.3;color:var(--ink);transition:border-color 180ms cubic-bezier(.2,0,0,1)}
 .pg-guides{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .pg-guides .pg-guide{margin-top:0}
 .hm-docs + .pg-guide{margin-top:24px}
-.pg-guide:hover{border-color:var(--brand);background:var(--tint);text-decoration:none}
+.pg-guide:hover{border-color:var(--brand);text-decoration:none}
 .pg-guide:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .pg-main code{padding:1px 5px;border-radius:3px;background:var(--tint);font-family:var(--mono);font-size:.88em;color:var(--ink)}
 .ct-links{display:flex;flex-wrap:wrap;gap:4px 24px}
@@ -869,3 +943,19 @@ a.hm-doc:hover .hm-doc-foot svg{color:var(--c);transform:translateX(3px)}
 
 /* Lab page (#labs/<slug>) */
 
+
+/* Dark mode: small blue text and icons take the light blue of the links.
+   The logos and the page titles keep the brand blue. */
+:root[data-theme="dark"] .snav-trigger[data-open]{color:var(--brand-light);border-bottom-color:var(--brand-light)}
+:root[data-theme="dark"] .snav-item[aria-current="page"] .snav-item-title,
+:root[data-theme="dark"] .snav-item--link svg,
+:root[data-theme="dark"] .snav-lang-trigger:hover .snav-lang-icon,
+:root[data-theme="dark"] .snav-lang-trigger[data-open] .snav-lang-icon,
+:root[data-theme="dark"] .hm-hero-stats svg,
+:root[data-theme="dark"] .fq-item summary:hover,
+:root[data-theme="dark"] .fq-chev,
+:root[data-theme="dark"] .fq-a a:hover,
+:root[data-theme="dark"] .md-quote strong,
+:root[data-theme="dark"] .md-body h3 a:hover{color:var(--brand-light)}
+:root[data-theme="dark"] .hm-cite-copy:hover{color:var(--brand-light);border-color:var(--brand-light)}
+:root[data-theme="dark"] .fq-a a{text-decoration-color:var(--brand-light)}
