@@ -1,7 +1,7 @@
 {
   "about.demo.play": "Reproduzir a demo do dashAI",
   "about.h": "Sobre a plataforma",
-  "about.lead": "dashAI é um aplicativo livre e de código aberto para trabalhar com inteligência artificial sem programar. Reúne três áreas em uma única interface, e tudo roda no seu próprio computador.",
+  "about.lead": "Com o dashAI você trabalha com inteligência artificial sem programar, em um aplicativo livre e de código aberto. Reúne três áreas em uma única interface, e tudo roda no seu próprio computador.",
   "area.data.h": "Análise de dados",
   "area.data.p": "Carregue seus dados, explore-os com estatísticas e gráficos e transforme-os sem alterar o original.",
   "area.gen.h": "IA generativa",
@@ -45,7 +45,7 @@
   "hero.stat.dl.note": "Downloads contabilizados a partir do SourceForge, PyPI (via Google BigQuery), deste site e do GitHub.",
   "hero.stat.stars": "estrelas no GitHub",
   "inst.h": "Instituições e financiamento",
-  "inst.lead": "dashAI é um projeto do Departamento de Ciência da Computação da Faculdade de Ciências Físicas e Matemáticas da Universidade do Chile, mantido por uma rede de centros de pesquisa e financiamento público.",
+  "inst.lead": "A plataforma dashAI é um projeto do Departamento de Ciência da Computação da Faculdade de Ciências Físicas e Matemáticas da Universidade do Chile, mantido por uma rede de centros de pesquisa e financiamento público.",
   "inst.more": "Conheça a equipe e o financiamento",
   "tour.1.alt": "Percurso pela tela inicial do dashAI e abertura do módulo Modelos.",
   "tour.1.cap": "Início: os quatro módulos da plataforma e o acesso ao módulo de modelos.",

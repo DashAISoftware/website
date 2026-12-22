@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.dash-ai.com"),
   title: { default: "dashAI | Machine Learning Workbench", template: "%s | dashAI" },
   description:
-    "dashAI is an open-source desktop app for data analysis and Machine Learning model training. Local-first.",
+    "Analyze data and train Machine Learning models with dashAI, an open-source desktop app. Local-first.",
   icons: {
     icon: "/images/dashai-isotipo.svg",
     apple: "/images/dashai-isotipo.png",

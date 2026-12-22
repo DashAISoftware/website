@@ -102,7 +102,7 @@
   "labs.gif.alt": "Importing a lab session in dashAI",
   "labs.detail.crumbLabel": "Breadcrumb",
   "labs.detail.dl.kind.lab": "Lab in HTML",
-  "labs.detail.dl.kind.session": "dashAI session",
+  "labs.detail.dl.kind.session": "DashAI session",
   "labs.detail.dl.kind.dataset": "Dataset",
   "labs.item.tutorias.file.historial_estadistica": "Historical data",
   "labs.item.tutorias.file.estudiantes_semestre_actual": "Current semester"

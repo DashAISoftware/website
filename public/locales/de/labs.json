@@ -102,7 +102,7 @@
   "labs.gif.alt": "Import einer Lab-Sitzung in dashAI",
   "labs.detail.crumbLabel": "Pfad",
   "labs.detail.dl.kind.lab": "Lab als HTML",
-  "labs.detail.dl.kind.session": "dashAI-Sitzung",
+  "labs.detail.dl.kind.session": "DashAI-Sitzung",
   "labs.detail.dl.kind.dataset": "Datensatz",
   "labs.item.tutorias.file.historial_estadistica": "Historische Daten",
   "labs.item.tutorias.file.estudiantes_semestre_actual": "Laufendes Semester"
