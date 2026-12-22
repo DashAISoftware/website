@@ -1,6 +1,6 @@
 {
   "ct.h": "How to contribute",
-  "ct.lead": "dashAI is an open-source project. You can contribute with plugins, with changes to the platform's core or without writing code.",
+  "ct.lead": "You can contribute to dashAI, an open-source project, with plugins, with changes to the platform's core or without writing code.",
   "ct.toc": "On this page",
   "ct.extension.h": "Add a component",
   "ct.extension.via": "Plugin published on PyPI",
